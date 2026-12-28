@@ -1,0 +1,25 @@
+/* Estado de arbitragem e posicionamento da partida. */
+#ifndef UVRIA_GL_3_H
+#define UVRIA_GL_3_H
+#include "uvria_CTRL_3.h"
+#include "uvria_CBall.h"
+typedef struct {uvria_TPoint plano;int z;} uvria_ChuteGoleiro_3;
+typedef struct {uint8_t ativo,res1[3];uvria_TPoint pos;int d0c;uint16_t numero,res12;int tempo;uint8_t d18[16 + UVRIA_PONTEIROS(1)];} uvria_ReinicioGL_3;
+UVRIA_TAMANHO32(uvria_ReinicioGL_3,0x28);
+typedef struct {int16_t rot_destino;uint16_t rot;uvria_TPoint3D posicao;uint8_t d10[0x2c-0x10],time,numero,expulso,d2f;int estado;int16_t queda,reserva36;int animacao,quadro;int16_t espera,passo;uint8_t d44[0x58-0x44];uvria_TPoint destino;uint8_t d60[8],posse,d69[0xd0-0x69];uint32_t dist_tomada,dist_bola;int estado_ia;uint8_t ddc[0xf4-0xdc];uvria_SituacaoJogador_3 *situacao;uint8_t df8[0x104-0xf8],pe,d105[4],qualidade_chute,d10a[0x134-0x10a];int16_t rot_controle;uint8_t d136[0x15c-0x136];uvria_ChuteGoleiro_3 chute;uint8_t d168[0x174-0x168];} uvria_AtletaGL_3;
+typedef struct {uvria_TPoint posicao;int altura;uvria_TPoint3D velocidade;int derivados[3],rapidez_plana,rapidez;uint8_t d2c[0x44-0x2c];uvria_TPoint ponto_atual;uint8_t d4c[0x74-0x4c];uvria_TPoint projecao;uint8_t d7c[0xb8-0x7c];int quadros_livres;uint8_t dbc[0xe4-0xbc];} uvria_BolaGL_3;
+UVRIA_LAYOUT32(uvria_BolaGL_3,projecao,0x74);
+typedef struct {uint8_t dados[25],reserva[3];} uvria_PosicaoTaticaGL_3;
+typedef struct {uint8_t cabecalho[0x2c];uvria_PosicaoTaticaGL_3 postos[11];uint8_t esquema[0x2b],r18b,instrucoes[0xd3],r25f,ajustes[0x80];} uvria_InfoTaticaGL_3;
+typedef struct {int habilita;uvria_TPoint pos[11];uint8_t d5c[0x2bc-0x5c];uvria_InfoTaticaGL_3 tatica;int plano;uint16_t estilo;uint8_t d5a2[0x608-0x5a2];} uvria_FormacaoGL_3;
+UVRIA_TAMANHO_FIXO(uvria_InfoTaticaGL_3,0x2e0);
+UVRIA_TAMANHO_FIXO(uvria_FormacaoGL_3,0x608);
+typedef struct {int quadro;uint8_t d4[4];uvria_AtletaGL_3 *arbitro,*oficiais[2],*jogadores[2][11];uvria_AtletaGL_3 *goleiros[2];uint8_t d74[0x2840-0x74 + UVRIA_PONTEIROS(8)];uvria_CTeam times[2];uint8_t d4a30[0x7a2c-0x4a30 + UVRIA_PONTEIROS(33)];uvria_FormacaoGL_3 form[2];uint8_t lado_local, d863d[0x89bc-0x863d + UVRIA_PONTEIROS(7)];uvria_GrupoControles_3 grupos[2];uint8_t bloqueio,d89fd,entrou,d89ff;int modo;volatile int fase;int transicao;uvria_TPoint bola_parada;int fase_chute,efeito,etapa;uint8_t d8a20[8];uvria_TPoint vetor_falta,ultima_pos_falta;int tempo,numero,lado;uint8_t d8a44[0x8a50-0x8a44];int tipo_toque;uint8_t d8a54[8];int toque_anterior;uint8_t d8a60[4];int ultima_jogada,lado_toque;uint8_t d8a6c[0x8a78-0x8a6c],numero_toque,d8a79[3];int lado_posse;uint8_t d8a80,ultimo_adversario,d8a82[8],comando_a,comando_b,d8a8c[6],direto,d8a93,direto_anterior,barreira,d8a96[2];int plano_falta;uint8_t passo_barreira,fora_barreira,d8a9e[3];int8_t cartao;uint8_t d8aa2,replay_falta,forcar_falta,d8aa5,falta_indireta,d8aa7[4],vez,disputa,d8aad[7],placar[2],placar_extra[3][2],d8abc[2],inverte_uniforme,d8abf[0x8ac4-0x8abf];uvria_TPoint pos_camera;uint8_t d8acc[4];uint16_t vantagem;uint8_t falta_lado,falta_jogador,falta_adversario,d8ad5[3];uvria_TPoint falta_pos;uvria_AtletaGL_3 *infrator,*vitima;uint8_t d8ae8[0x8afc-0x8ae8],marcador_visivel,d8afd[3];int angulo_chute;uint8_t d8b04[8];int quadros_companheiro;uint8_t d8b10[4],companheiro,d8b15[0x8c24-0x8b15];int dist_defesa[2],dist_ataque[2];uint8_t d8c34[8];uvria_AtletaGL_3 *pressao[2];uint8_t d8c44[0x8c68-0x8c44 + UVRIA_PONTEIROS(4)];int distancia_gol[2];uint8_t d8c70[0x8cd0-0x8c70];int marcado[2];uint8_t d8cd8[8];int proximo[2];uint8_t d8ce8[8];int tempo_bola_equipe[2];uint8_t d8cf8[0x8e4c-0x8cf8];int extremo[2];uint8_t ultimo_defensor[2], d8e56[0x8ecc-0x8e56 + UVRIA_PONTEIROS(1)];int16_t indice_reinicio,modo_reinicio,quadros_reinicio;uint8_t d8ed2[2];uvria_ReinicioGL_3 reinicio[2];uint8_t d8f24[0x9158-0x8f24];uvria_AtletaGL_3 *dono_bola;int tempo_previo,tempo_a,espera_penalti,tempo_b,tempo_c,tempo_d,posse,idade;uint8_t d917c[0x91dc-0x917c];int tempo_extra;uint8_t d91e0[0x91f0-0x91e0];int minutos_extra;uint8_t d91f4[0x920b-0x91f4],prorrogacao,aviso_tempo,d920d[3],registro_lado,registro_numero;int16_t contador;int linha[2],linha_registrada[2];int dist_linha[2][11];uvria_TPoint historico_pos[2][11];int quadro_impedimento[2];uvria_TPoint ponto_impedimento;int distancia_impedimento;uvria_TPoint bola_no_impedimento[2];uint8_t gols_disputa[2],resultado_disputa[2][8],rotacoes,rodada,ordem_penaltis[2],d9366[0x9430-0x9366],selecao,d9431[3];int cobrador_lado,goleiro_lado,cobrador_numero;int8_t cursores[2],fila_cobradores[2][11];uint8_t conta_disputa,acabou_disputa,chutou,d945b;uvria_TPoint centro_controle;uint8_t d9464[8];uvria_TPoint mira_penalti,escala_penalti,origem_penalti;uvria_TPoint3D alvo_penalti;int penalti_anterior,forca_penalti;} uvria_PartidaGL_3;
+UVRIA_LAYOUT32(uvria_PartidaGL_3,mira_penalti,0x946c);
+UVRIA_TAMANHO32(uvria_AtletaGL_3,0x174);
+UVRIA_LAYOUT32(uvria_AtletaGL_3,estado_ia,0xd8);
+UVRIA_LAYOUT32(uvria_PartidaGL_3,form[0].pos,0x7a30);
+UVRIA_LAYOUT32(uvria_PartidaGL_3,grupos,0x89bc);
+UVRIA_LAYOUT32(uvria_PartidaGL_3,placar,0x8ab4);
+UVRIA_LAYOUT32(uvria_PartidaGL_3,dist_linha,0x9224);
+#endif
