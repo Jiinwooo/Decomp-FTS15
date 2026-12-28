@@ -13,6 +13,7 @@
   <a href="codigo/">Motor</a> &nbsp;·&nbsp;
   <a href="integracao/android/">Android</a> &nbsp;·&nbsp;
   <a href="integracao/ios/">iPhone</a>
+  <br>Português · <a href="README.en.md">English</a>
 </p>
 
 ## Decomp-FTS15
@@ -68,4 +69,4 @@ O cabeçalho [uvria_fts15_tipos.h](tipos/uvria_fts15_tipos.h) define as regras d
 - **Escopo da entrega.** O repositório contém os fontes da reescrita. Recursos do jogo, dependências externas e pacotes APK e IPA ficam fora do repositório. No iOS, [dados.s](integracao/ios/dados.s) referencia o bloco externo `dados.rodata`. Os fontes isolados são insuficientes para gerar os aplicativos completos.
 - **Serviços online.** As rotinas em [uvria_semrede.c](integracao/comum/uvria_semrede.c) reproduzem as respostas necessárias ao modo individual sem conexão. A presença de uma função para multijogador, compras ou anúncios não indica que o serviço esteja ativo.
 - **Compatibilidade.** A versão ARM 64 é uma adaptação da Uvria Development. Alterações em estruturas compartilhadas podem afetar as duas arquiteturas e a leitura de arquivos salvos em versões anteriores.
-- **Direitos e distribuição.** Este é um projeto independente da Uvria Development. As marcas e os materiais de terceiros pertencem aos respectivos titulares. O acesso a este repositório privado não concede autorização para redistribuir esses materiais.
+- **Direitos e distribuição.** Este é um projeto independente da Uvria Development. Consulte a [licença de consulta](LICENSE.md) e os [avisos de terceiros](THIRD_PARTY_NOTICES.md) antes de reutilizar o conteúdo.
